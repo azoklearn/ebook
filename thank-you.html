@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merci pour votre achat !</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .thank-you {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .thank-you-box {
+            max-width: 600px;
+            text-align: center;
+            border: 3px solid var(--black);
+            padding: 60px 40px;
+            background: var(--white);
+            box-shadow: 10px 10px 0 var(--gray-medium);
+        }
+        .thank-you-box h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .thank-you-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: var(--gray-dark);
+        }
+        .checkmark {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .download-info {
+            background: var(--gray-light);
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid var(--black);
+        }
+        .download-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .download-info p {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        .email-note {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <section class="thank-you">
+        <div class="container">
+            <div class="thank-you-box">
+                <div class="checkmark">✓</div>
+                <h1>Merci pour votre achat !</h1>
+                <p id="personalizedMessage">Votre commande a été confirmée avec succès.</p>
+                
+                <div class="download-info">
+                    <h2>Votre accès</h2>
+                    <p>Un email de confirmation avec vos identifiants et le lien de téléchargement vous a été envoyé.</p>
+                    <p><strong>Vérifiez votre boîte de réception</strong> (et vos spams si nécessaire).</p>
+                </div>
+                
+                <p class="email-note" id="emailDisplay"></p>
+                
+                <div style="margin-top: 40px;">
+                    <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Display personalized message
+        document.addEventListener('DOMContentLoaded', () => {
+            const name = sessionStorage.getItem('purchaseName');
+            const email = sessionStorage.getItem('purchaseEmail');
+            
+            if (name) {
+                const messageEl = document.getElementById('personalizedMessage');
+                messageEl.textContent = `Merci ${name} ! Votre commande a été confirmée avec succès.`;
+            }
+            
+            if (email) {
+                const emailEl = document.getElementById('emailDisplay');
+                emailEl.textContent = `Email de confirmation envoyé à : ${email}`;
+            }
+            
+            // Clear session storage after displaying
+            setTimeout(() => {
+                sessionStorage.removeItem('purchaseName');
+                sessionStorage.removeItem('purchaseEmail');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
+
